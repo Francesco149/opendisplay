@@ -508,6 +508,22 @@ All live under **Privacy & Security** in System Settings (Mac) / Settings
 without them. If the prompt never appeared, toggle the entry manually or
 force-quit and reopen the app.
 
+If a permission shows as on in System Settings but the Mac app still asks for
+it, the entry probably belongs to an earlier build that was signed differently
+(for example ad hoc before `run.sh` gave the Debug app its fixed signing
+requirement, or with a development team). Remove the Debug app's stale entries
+and grant again:
+
+```sh
+tccutil reset ScreenCapture com.peetzweg.opensidecar.mac.debug
+tccutil reset Accessibility com.peetzweg.opensidecar.mac.debug
+```
+
+Then grant both again from the Permissions panel. If the Debug app isn't
+listed, add it with **+** from `build/Build/Products/Debug/OpenDisplay Dev.app`.
+Restart the app after granting Screen Recording; Accessibility applies right
+away.
+
 ### Getting the logs for a bug report
 
 Both apps keep a local log of connection events. Nothing is uploaded anywhere;
